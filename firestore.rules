@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function: Kiểm tra user đã đăng nhập
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function: Kiểm tra user là admin
+    function isAdmin() {
+      return isSignedIn() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Collection: users
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
+    }
+    
+    // Collection: products
+    match /products/{productId} {
+      allow read: if true; // Ai cũng đọc được
+      allow write: if isAdmin(); // Chỉ admin mới tạo/sửa/xóa
+    }
+    
+    // Collection: orders
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+    
+    // Collection: favorites
+    match /favorites/{userId} {
+      allow read, write: if isSignedIn() && userId == request.auth.uid;
+      
+      match /items/{itemId} {
+        allow read, write: if isSignedIn() && userId == request.auth.uid;
+      }
+    }
+    
+    // Collection: cart
+    match /cart/{userId} {
+      allow read, write: if isSignedIn() && userId == request.auth.uid;
+      
+      match /items/{itemId} {
+        allow read, write: if isSignedIn() && userId == request.auth.uid;
+      }
+    }
+    
+    // 💬 Collection: chatRooms (PHÒNG CHAT)
+    match /chatRooms/{chatRoomId} {
+      // Admin có thể xem tất cả phòng chat
+      // User chỉ có thể xem phòng chat của mình
+      allow read: if isSignedIn() && 
+                     (isAdmin() || resource.data.userId == request.auth.uid);
+      
+      // Chỉ user có thể tạo phòng chat của mình
+      allow create: if isSignedIn() && 
+                       request.resource.data.userId == request.auth.uid;
+      
+      // Admin và user có thể cập nhật phòng chat
+      allow update: if isSignedIn() && 
+                       (isAdmin() || resource.data.userId == request.auth.uid);
+      
+      // Chỉ admin có thể xóa phòng chat
+      allow delete: if isAdmin();
+    }
+    
+    // 💬 Collection: messages (TIN NHẮN)
+    match /messages/{messageId} {
+      // User và Admin có thể đọc tin nhắn trong phòng chat của họ
+      allow read: if isSignedIn() && 
+                     (isAdmin() || 
+                      get(/databases/$(database)/documents/chatRooms/$(resource.data.chatRoomId)).data.userId == request.auth.uid);
+      
+      // User và Admin có thể gửi tin nhắn
+      allow create: if isSignedIn() && 
+                       request.resource.data.senderId == request.auth.uid;
+      
+      // Có thể cập nhật (đánh dấu đã đọc)
+      allow update: if isSignedIn();
+      
+      // Chỉ admin có thể xóa tin nhắn
+      allow delete: if isAdmin();
+    }
+    
+  }
+}
+

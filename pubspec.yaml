@@ -1,0 +1,39 @@
+name: danhom2_udbmhx
+description: "Ứng dụng bán mô hình xe .mobi"
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 🌱 State management & tiện ích
+  provider: ^6.1.2
+  intl: ^0.19.0
+  shared_preferences: ^2.3.2
+  carousel_slider: ^5.1.1
+  badges: ^3.1.2
+
+  # 🔥 Firebase SDKs
+  firebase_core: ^3.5.0
+  firebase_auth: ^5.2.0
+  cloud_firestore: ^5.4.0
+  firebase_storage: ^12.3.3
+
+  # 🖼️ Chọn ảnh từ thư viện hoặc camera
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/products.json
+    - assets/images/

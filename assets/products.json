@@ -1,0 +1,102 @@
+[
+  {
+    "id": "p1",
+    "name": "Ferrari 488 GTB",
+    "brand": "Ferrari",
+    "scale": "1:18",
+    "price": 3590000,
+    "stock": 12,
+    "imageUrl": "assets/images/anh1.jpg",
+    "description": "Mô hình chi tiết cao, cửa mở, thân xe hợp kim màu đỏ biểu tượng của Ferrari."
+  },
+  {
+    "id": "p2",
+    "name": "Lamborghini Aventador SVJ",
+    "brand": "Lamborghini",
+    "scale": "1:18",
+    "price": 3990000,
+    "stock": 7,
+    "imageUrl": "assets/images/anh2.jpg",
+    "description": "Phiên bản SVJ hiệu năng cao, nước sơn bóng, lốp cao su chi tiết."
+  },
+  {
+    "id": "p3",
+    "name": "Porsche 911 GT3",
+    "brand": "Porsche",
+    "scale": "1:24",
+    "price": 1790000,
+    "stock": 20,
+    "imageUrl": "assets/images/anh3.jpg",
+    "description": "Mô hình Porsche GT3 tỉ lệ 1:24, cánh gió lớn, chi tiết nội thất cao cấp."
+  },
+  {
+    "id": "p4",
+    "name": "Toyota GR Supra",
+    "brand": "Toyota",
+    "scale": "1:24",
+    "price": 1490000,
+    "stock": 18,
+    "imageUrl": "assets/images/anh4.jpg",
+    "description": "Toyota GR Supra màu đỏ, kiểu dáng thể thao, thích hợp trưng bày sưu tầm."
+  },
+  {
+    "id": "p5",
+    "name": "Nissan GT-R R35",
+    "brand": "Nissan",
+    "scale": "1:18",
+    "price": 2890000,
+    "stock": 10,
+    "imageUrl": "assets/images/anh5.jpg",
+    "description": "GT-R R35 huyền thoại Nhật Bản, thân xe die-cast, động cơ mô phỏng chi tiết."
+  },
+  {
+    "id": "p6",
+    "name": "Bugatti Chiron",
+    "brand": "Bugatti",
+    "scale": "1:18",
+    "price": 4490000,
+    "stock": 5,
+    "imageUrl": "assets/images/anh6.jpg",
+    "description": "Bugatti Chiron hai tông màu xanh - đen, siêu phẩm hypercar dành cho giới sưu tầm."
+  },
+  {
+    "id": "p7",
+    "name": "BMW M4 Competition",
+    "brand": "BMW",
+    "scale": "1:24",
+    "price": 1590000,
+    "stock": 14,
+    "imageUrl": "assets/images/anh7.jpg",
+    "description": "BMW M4 Competition, lưới tản nhiệt lớn, thân xe coupe thể thao."
+  },
+  {
+    "id": "p8",
+    "name": "Mercedes-AMG GT R",
+    "brand": "Mercedes",
+    "scale": "1:24",
+    "price": 1690000,
+    "stock": 11,
+    "imageUrl": "assets/images/anh8.jpg",
+    "description": "Mercedes-AMG GT R màu xanh lizard, thiết kế khí động học nổi bật."
+  },
+  {
+    "id": "p9",
+    "name": "Ford Mustang Shelby GT500",
+    "brand": "Ford",
+    "scale": "1:18",
+    "price": 2190000,
+    "stock": 16,
+    "imageUrl": "assets/images/anh9.jpg",
+    "description": "Mustang Shelby GT500 sọc trắng, động cơ mạnh mẽ, kiểu dáng cơ bắp Mỹ."
+  },
+  {
+    "id": "p10",
+    "name": "McLaren 720S",
+    "brand": "McLaren",
+    "scale": "1:18",
+    "price": 3290000,
+    "stock": 9,
+    "imageUrl": "assets/images/anh10.jpg",
+    "description": "McLaren 720S cửa cánh bướm, sơn cam, chi tiết nội thất chính xác cao."
+  }
+]
